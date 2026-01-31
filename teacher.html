@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Teacher Access</title>
+<style>
+body {
+ font-family: Arial;
+ background: #eef2ff;
+ padding: 20px;
+}
+.container {
+ max-width: 800px;
+ background: #fff;
+ padding: 20px;
+ margin: auto;
+ border-radius: 10px;
+}
+table {
+ width: 100%;
+ border-collapse: collapse;
+}
+th, td {
+ border: 1px solid #ccc;
+ padding: 8px;
+ text-align: center;
+}
+th {
+ background: #1e40af;
+ color: white;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h2>Teacher Access</h2>
+
+<input type="password" id="password" placeholder="Enter password">
+<button onclick="login()">Login</button>
+
+<div id="data"></div>
+</div>
+
+<script>
+function login(){
+ if(password.value !== "fabm123"){
+  alert("Incorrect password");
+  return;
+ }
+
+ const records = JSON.parse(localStorage.getItem("fabmResults")) || [];
+ let html = `<table>
+ <tr>
+  <th>Name</th><th>Section</th><th>Grade</th>
+  <th>Score</th><th>Date</th>
+ </tr>`;
+
+ records.forEach(r=>{
+  html += `<tr>
+   <td>${r.name}</td>
+   <td>${r.section}</td>
+   <td>${r.level}</td>
+   <td>${r.score}</td>
+   <td>${r.date}</td>
+  </tr>`;
+ });
+
+ html += "</table>";
+ document.getElementById("data").innerHTML = html;
+}
+</script>
+
+</body>
+</html>
